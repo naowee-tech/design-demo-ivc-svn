@@ -1,7 +1,7 @@
 /* Changelog propio de esta demo, con la misma mecánica del marco (design-demo-framework/scripts/cambio.mjs)
    pero independiente: guarda en cambios.json y regenera CHANGELOG.md y shared/cambios.data.js
    (el pie de la demo lee ese archivo, así se ve también abriendo por file://).
-   Uso: node scripts/cambio.mjs [rompe|nuevo|ajuste|arreglo "texto" [--app id] [--ambito demo|documentacion] [--detalle "…"] [--ver ruta] [--doc ruta.md] [--commit h1,h2] | enlazar <version> <hash> | cerrar [--version X.Y.Z] | quitar <n>] */
+   Uso: node scripts/cambio.mjs [rompe|nuevo|ajuste|arreglo "texto" [--app id] [--ambito demo|documentacion] [--detalle "…"] [--ver ruta] [--doc ruta.md] [--donde "Menú › Pantalla"] [--commit h1,h2] | enlazar <version> <hash> | cerrar [--version X.Y.Z] | quitar <n>] */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,7 +35,7 @@ const todos = () => c.pendiente.concat(...c.versiones.map((v) => v.cambios));
 const siguienteId = () => "CH-" + String(Math.max(0, ...todos().map((x) => Number((x.id || "").slice(3)) || 0)) + 1).padStart(3, "0");
 const enlaces = (x) => { const cs = x.commits || []; return cs.length === 1 ? "[ver el código en GitHub](" + REPO + "/commit/" + cs[0] + ")" : "código en GitHub: " + cs.map((h, i) => "[parte " + (i + 1) + "](" + REPO + "/commit/" + h + ")").join(", "); };
 const rangoUrl = (v, i) => { if (!v.hasta) return ""; const d = (c.versiones[i + 1] || {}).hasta; return d ? REPO + "/compare/" + d + "..." + v.hasta : REPO + "/commits/" + v.hasta; };
-const linea = (x) => "- " + (x.id ? "`" + x.id + "` " : "") + "**" + ETIQUETA[x.tipo] + "**: " + x.texto + (x.detalle ? " — " + x.detalle : "") + " _(" + (x.fecha || "") + ")_" + (x.doc ? " · [documento de respaldo](" + REPO + "/blob/main/" + x.doc + ")" : "") + (x.ver ? " · [abrir en la demo](" + PAGES + x.ver + ")" : "") + (x.commits ? " · " + enlaces(x) : "");
+const linea = (x) => "- " + (x.id ? "`" + x.id + "` " : "") + "**" + ETIQUETA[x.tipo] + "**: " + x.texto + (x.detalle ? " — " + x.detalle : "") + " _(" + (x.fecha || "") + ")_" + (x.doc ? " · [.md de contexto](" + REPO + "/blob/main/" + x.doc + ")" : "") + (x.ver ? " · [abrir en la demo](" + PAGES + x.ver + ")" : "") + (x.commits ? " · " + enlaces(x) : "");
 const grupos = (cs) => Object.keys(AMBITOS).map((k) => { const l = cs.filter((x) => ambitoDe(x) === k); return l.length ? "### " + AMBITOS[k] + "\n\n" + l.map(linea).join("\n") + "\n" : ""; }).filter(Boolean).join("\n");
 function guardar() {
   writeFileSync(archivo, JSON.stringify(c, null, 2) + "\n");
@@ -53,7 +53,7 @@ if (TIPOS[cmd]) {
   if (!t || t.startsWith("--")) fail('Falta el texto: node scripts/cambio.mjs ' + cmd + ' "qué cambió"');
   const app = val("--app");
   if (c.pendiente.some((x) => x.texto === t)) console.log("Ya estaba anotado.");
-  else { c.pendiente.push({ id: siguienteId(), tipo: cmd, texto: t, fecha: hoy(), ...(app ? { app } : {}), ...(val("--ambito") ? { ambito: val("--ambito") } : {}), ...(val("--detalle") ? { detalle: val("--detalle") } : {}), ...(val("--ver") ? { ver: val("--ver") } : {}), ...(val("--doc") ? { doc: val("--doc") } : {}), ...(val("--commit") ? { commits: val("--commit").split(",") } : {}) }); guardar(); }
+  else { c.pendiente.push({ id: siguienteId(), tipo: cmd, texto: t, fecha: hoy(), ...(app ? { app } : {}), ...(val("--ambito") ? { ambito: val("--ambito") } : {}), ...(val("--detalle") ? { detalle: val("--detalle") } : {}), ...(val("--ver") ? { ver: val("--ver") } : {}), ...(val("--doc") ? { doc: val("--doc") } : {}), ...(val("--donde") ? { donde: val("--donde") } : {}), ...(val("--commit") ? { commits: val("--commit").split(",") } : {}) }); guardar(); }
 } else if (cmd === "enlazar") { // enlazar <version> <hasta>: último commit de la versión (el rango sale del anterior)
   const v = c.versiones.find((x) => x.version === texto);
   if (!v || !args[2]) fail("Uso: enlazar <version> <hash-final>");

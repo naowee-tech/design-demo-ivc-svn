@@ -103,7 +103,7 @@ Propuesta. Una tabla principal, tres de bitácora y una de catálogos.
 | Fechas | Hechos < hoy y hechos < acto; acto < ejecutoria < radicado de entrada; nacimiento no futuro. «Hoy» es la fecha en `America/Bogota` |
 | Menor | Edad a la fecha de los hechos < 18 → `person_is_minor` y bloque C obligatorio. El representante debe ser mayor de edad a la fecha de registro (propuesta) |
 | Sanción | Meses: entero ≥ 6. Valor: ≥ 0 (propuesta). Número de acto: ≤ 20, alfanumérico |
-| Hechos | Al menos un origen de la obligación; agravantes opcionales. Competición «Otro» habilita Libertadores, Sudamericana u Otro (texto). Equipo «Otro» habilita texto |
+| Hechos | Al menos un origen de la obligación; agravantes opcionales. Competición «Otro» habilita Libertadores, Sudamericana u Otro (texto). Con esa competición cada equipo es de la lista DIMAYOR (`*_team_code`) o un club extranjero escrito (`*_team_other_text`, hasta 80): por equipo, uno u otro, nunca los dos; el texto solo se acepta con competición «Otro». Local y visitante no pueden ser el mismo club (por código, o por texto recortado y sin distinguir mayúsculas). Ver CH-040 |
 | Catálogos | Todo código debe existir en su catálogo (ver Catálogos) |
 | Calculados | `restriction_start_date` = ejecutoria + 1 día; `restriction_end_date` = inicio + meses (si el día no existe en el mes destino, último día del mes, como `LocalDate.plusMonths`); `person_is_minor`; `residence_address`; `registration_date` |
 | Duplicado | Misma persona, mismo acto y misma vigencia: ver Datos en ivc-ms |
@@ -270,7 +270,7 @@ Con el diccionario, el último día bloqueado es ejecutoria + 1 día + N meses (
 
 ### 4. Equipos
 
-La hoja «Catálogos» trae 4; el diccionario pide los 36 de DIMAYOR y el filtro por competición.
+La hoja «Catálogos» trae 4; el diccionario pide los 36 de DIMAYOR y el filtro por competición. Con competición «Otro» la demo pregunta primero si el club es colombiano o extranjero y se aparta del diccionario, que pide «Otro» como opción de la lista: confirmar con el IVC, junto con si Libertadores y Suramericana admiten clubes extranjeros y si hace falta el país del club (CH-040).
 
 *Ref.: Datos · Catálogos*
 

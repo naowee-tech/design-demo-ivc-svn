@@ -9,6 +9,8 @@
 .dm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(31,35,48,.5)}
 .dm__c{display:flex;flex-direction:column;width:min(1040px,100%);max-height:100%;background:var(--pn);border-radius:18px;box-shadow:0 24px 60px rgba(16,24,40,.35)}
 .dm__h{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--bd)}
+.dm__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dm__t code{font:700 15px/1.3 ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm__t small{color:var(--mu);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm__w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:var(--acbg);border-bottom:1px solid var(--bd);font-size:13.5px}.dm__w a{color:var(--ac);font-weight:700;white-space:nowrap}
 .dm__h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .dm__h button,.dm__h a{padding:8px 14px;border:1.5px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);font:700 13.5px/1 inherit;text-decoration:none;cursor:pointer}
 .dm__h button:hover,.dm__h a:hover{border-color:var(--ac);color:var(--ac)}.dm__h .x{border:0;font-size:22px;padding:4px 10px}
@@ -33,7 +35,7 @@
     return '<span>Código en GitHub: ' + cs.map(function (h, i) { return '<a href="' + u(h) + '" target="_blank" rel="noopener" title="Commit ' + esc(h) + '">parte ' + (i + 1) + ' ↗</a>'; }).join(' · ') + '</span>';
   };
   var li = function (x) {
-    var doc = x.doc ? '<a href="../' + esc(x.doc) + '" data-doc="' + esc(x.doc) + '" data-t="' + esc((x.id || '') + ' · ' + x.texto) + '">Leer el documento de respaldo</a>' : '';
+    var doc = x.doc ? '<a href="../' + esc(x.doc) + '" data-doc="' + esc(x.doc) + '" data-t="' + esc((x.id || '') + ' · ' + x.texto) + '" data-d="' + esc(x.donde || '') + '" data-v="' + esc(x.ver || '') + '">Abrir .md de contexto</a>' : '';
     var ver = x.ver ? '<a href="../' + esc(x.ver) + '" target="_blank" rel="noopener">Abrir en la demo ↗</a>' : '';
     return '<li><span class="tg">' + ET[x.tipo] + '</span><span><span class="tt" title="' + esc(x.texto) + '">' + esc(x.texto) + '</span>' + (x.detalle ? '<span class="dt">' + esc(x.detalle) + '</span>' : '') + '</span><span class="ap"><span>' + esc(x.fecha || '') + '</span>' + ver + doc + cm(x) + '</span></li>';
   };
@@ -63,9 +65,9 @@
     }
     cerrar(); return h;
   }
-  function abrirDoc(ruta, titulo) {
+  function abrirDoc(ruta, titulo, donde, ver) {
     var url = '../' + ruta, back = document.createElement('div'); back.className = 'dm';
-    back.innerHTML = '<div class="dm__c" role="dialog" aria-modal="true" aria-label="' + esc(titulo) + '"><div class="dm__h"><b>' + esc(titulo) + '</b><span class="dm__ok" aria-live="polite"></span><button type="button" data-a="copiar">Copiar</button><a href="' + esc(url) + '" download>Descargar</a><button type="button" class="x" data-a="x" aria-label="Cerrar">&times;</button></div><div class="dm__b">Cargando…</div></div>';
+    back.innerHTML = '<div class="dm__c" role="dialog" aria-modal="true" aria-label="' + esc(titulo) + '"><div class="dm__h"><div class="dm__t"><code>' + esc(ruta.split('/').pop()) + '</code><small>' + esc(titulo) + '</small></div><span class="dm__ok" aria-live="polite"></span><button type="button" data-a="copiar">Copiar</button><a href="' + esc(url) + '" download>Descargar</a><button type="button" class="x" data-a="x" aria-label="Cerrar">&times;</button></div>' + (donde || ver ? '<div class="dm__w"><span><b>Dónde está en la demo:</b> ' + (donde ? esc(donde) : 'ver enlace') + '</span>' + (ver ? '<a href="../' + esc(ver) + '" target="_blank" rel="noopener">Abrir en la demo ↗</a>' : '') + '</div>' : '') + '<div class="dm__b">Cargando…</div></div>';
     var crudo = '', cerrar = function () { back.remove(); document.removeEventListener('keydown', tecla); }, tecla = function (e) { if (e.key === 'Escape') cerrar(); };
     document.addEventListener('keydown', tecla); document.body.appendChild(back);
     back.addEventListener('click', function (e) {
@@ -75,7 +77,7 @@
     });
     fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { crudo = t; back.querySelector('.dm__b').innerHTML = md(t); }, function () { back.querySelector('.dm__b').innerHTML = '<p>No se pudo mostrar aquí (¿abierto sin servidor?). <a href="' + esc(url) + '" target="_blank" rel="noopener">Abrir el archivo ↗</a></p>'; });
   }
-  document.addEventListener('click', function (e) { var a = e.target.closest('a[data-doc]'); if (a) { e.preventDefault(); abrirDoc(a.getAttribute('data-doc'), a.getAttribute('data-t')); } });
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[data-doc]'); if (a) { e.preventDefault(); abrirDoc(a.getAttribute('data-doc'), a.getAttribute('data-t'), a.getAttribute('data-d'), a.getAttribute('data-v')); } });
   var vs = c.versiones || [];
   var todos = [].concat(c.pendiente || []); vs.forEach(function (v) { todos = todos.concat(v.cambios); });
   var nd = todos.filter(function (x) { return amb(x) === 'demo'; }).length;

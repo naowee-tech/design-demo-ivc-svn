@@ -2,6 +2,34 @@
   "pendiente": [],
   "versiones": [
     {
+      "version": "0.5.1",
+      "fecha": "2026-11-30",
+      "cambios": [
+        {
+          "id": "CH-042",
+          "tipo": "ajuste",
+          "texto": "Base técnica: reglas de equipos con club extranjero",
+          "fecha": "2026-11-30",
+          "app": "entrega",
+          "ambito": "documentacion",
+          "detalle": "Reglas de validación de Hechos (código o texto por equipo, local distinto de visitante) y pregunta abierta «Equipos» con lo que hay que confirmar con el IVC.",
+          "ver": "docs/index.html#arquitectura",
+          "doc": "docs/spec/cambios/CH-040-equipos-club-extranjero.md",
+          "donde": "Base técnica › Reglas de validación (Hechos) y Por confirmar › Equipos"
+        },
+        {
+          "id": "CH-043",
+          "tipo": "ajuste",
+          "texto": "Cambios: el .md de contexto se lee en un modal",
+          "fecha": "2026-11-30",
+          "app": "entrega",
+          "ambito": "documentacion",
+          "detalle": "Muestra el nombre del archivo y dónde está en la demo, y permite copiarlo o descargarlo; los enlaces dicen qué son (demo, código en GitHub, .md de contexto).",
+          "ver": "docs/index.html#cambios"
+        }
+      ]
+    },
+    {
       "version": "0.5.0",
       "fecha": "2026-11-30",
       "cambios": [
@@ -16,7 +44,8 @@
           "doc": "docs/spec/cambios/CH-040-equipos-club-extranjero.md",
           "commits": [
             "27f706f"
-          ]
+          ],
+          "donde": "Gestión de sanciones › Registrar infractor › paso B · Hechos y conducta › Competición «Otro»"
         },
         {
           "ambito": "documentacion",
