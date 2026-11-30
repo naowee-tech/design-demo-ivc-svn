@@ -15,7 +15,10 @@
           "detalle": "Reglas de validación de Hechos (código o texto por equipo, local distinto de visitante) y pregunta abierta «Equipos» con lo que hay que confirmar con el IVC.",
           "ver": "docs/index.html#arquitectura",
           "doc": "docs/spec/cambios/CH-040-equipos-club-extranjero.md",
-          "donde": "Base técnica › Reglas de validación (Hechos) y Por confirmar › Equipos"
+          "donde": "Base técnica › Reglas de validación (Hechos) y Por confirmar › Equipos",
+          "commits": [
+            "811e236"
+          ]
         },
         {
           "id": "CH-043",
@@ -25,9 +28,13 @@
           "app": "entrega",
           "ambito": "documentacion",
           "detalle": "Muestra el nombre del archivo y dónde está en la demo, y permite copiarlo o descargarlo; los enlaces dicen qué son (demo, código en GitHub, .md de contexto).",
-          "ver": "docs/index.html#cambios"
+          "ver": "docs/index.html#cambios",
+          "commits": [
+            "811e236"
+          ]
         }
-      ]
+      ],
+      "hasta": "811e236"
     },
     {
       "version": "0.5.0",

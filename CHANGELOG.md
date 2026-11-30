@@ -2,12 +2,12 @@
 
 Generado desde `cambios.json` con `node scripts/cambio.mjs`; no se edita a mano.
 
-## v0.5.1 · 2026-11-30
+## v0.5.1 · 2026-11-30 · [ver en GitHub](https://github.com/naowee-tech/design-demo-ivc-svn/compare/01077f3...811e236)
 
 ### Documentación
 
-- `CH-042` **Ajuste**: Base técnica: reglas de equipos con club extranjero — Reglas de validación de Hechos (código o texto por equipo, local distinto de visitante) y pregunta abierta «Equipos» con lo que hay que confirmar con el IVC. _(2026-11-30)_ · [.md de contexto](https://github.com/naowee-tech/design-demo-ivc-svn/blob/main/docs/spec/cambios/CH-040-equipos-club-extranjero.md) · [abrir en la demo](https://naowee-tech.github.io/design-demo-ivc-svn/docs/index.html#arquitectura)
-- `CH-043` **Ajuste**: Cambios: el .md de contexto se lee en un modal — Muestra el nombre del archivo y dónde está en la demo, y permite copiarlo o descargarlo; los enlaces dicen qué son (demo, código en GitHub, .md de contexto). _(2026-11-30)_ · [abrir en la demo](https://naowee-tech.github.io/design-demo-ivc-svn/docs/index.html#cambios)
+- `CH-042` **Ajuste**: Base técnica: reglas de equipos con club extranjero — Reglas de validación de Hechos (código o texto por equipo, local distinto de visitante) y pregunta abierta «Equipos» con lo que hay que confirmar con el IVC. _(2026-11-30)_ · [.md de contexto](https://github.com/naowee-tech/design-demo-ivc-svn/blob/main/docs/spec/cambios/CH-040-equipos-club-extranjero.md) · [abrir en la demo](https://naowee-tech.github.io/design-demo-ivc-svn/docs/index.html#arquitectura) · [ver el código en GitHub](https://github.com/naowee-tech/design-demo-ivc-svn/commit/811e236)
+- `CH-043` **Ajuste**: Cambios: el .md de contexto se lee en un modal — Muestra el nombre del archivo y dónde está en la demo, y permite copiarlo o descargarlo; los enlaces dicen qué son (demo, código en GitHub, .md de contexto). _(2026-11-30)_ · [abrir en la demo](https://naowee-tech.github.io/design-demo-ivc-svn/docs/index.html#cambios) · [ver el código en GitHub](https://github.com/naowee-tech/design-demo-ivc-svn/commit/811e236)
 
 ## v0.5.0 · 2026-11-30 · [ver en GitHub](https://github.com/naowee-tech/design-demo-ivc-svn/compare/f9901f2...01077f3)
 
