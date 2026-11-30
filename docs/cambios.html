@@ -1,0 +1,91 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cambios · IVC SVN</title><style>.cl{display:grid;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.cl li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:start;gap:14px;padding:12px 18px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh)}
+.tg{justify-self:start;margin-top:1px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:var(--acbg);color:var(--ac)}
+.id{margin-right:8px;padding:1px 6px;border-radius:6px;background:var(--sf);border:1px solid var(--bd);font:700 11.5px/1.4 ui-monospace,Menlo,monospace;color:var(--mu)}
+.tt{display:block;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt{display:block;margin-top:2px;color:var(--mu);font-size:13.5px;line-height:1.45}
+.ap{display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:var(--mu);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.ap a{color:var(--ac);font-weight:650}
+.rs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;padding:0;list-style:none}.rs li{padding:10px 16px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);font-size:13.5px;color:var(--mu)}.rs b{display:block;font-size:22px;line-height:1.1;color:var(--tx);font-variant-numeric:tabular-nums}
+.dm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(31,35,48,.5)}
+.dm__c{display:flex;flex-direction:column;width:min(1040px,100%);max-height:100%;background:var(--pn);border-radius:18px;box-shadow:0 24px 60px rgba(16,24,40,.35)}
+.dm__h{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--bd)}
+.dm__h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.dm__h button,.dm__h a{padding:8px 14px;border:1.5px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);font:700 13.5px/1 inherit;text-decoration:none;cursor:pointer}
+.dm__h button:hover,.dm__h a:hover{border-color:var(--ac);color:var(--ac)}.dm__h .x{border:0;font-size:22px;padding:4px 10px}
+.dm__b{overflow:auto;padding:8px 32px 28px;line-height:1.6}
+.dm__b h1{font-size:26px;margin:20px 0 12px}.dm__b h2{font-size:19px;margin:28px 0 10px}.dm__b h3{font-size:16px;margin:20px 0 8px}
+.dm__b table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.dm__b th,.dm__b td{padding:8px 12px;border:1px solid var(--bd);text-align:left;vertical-align:top}.dm__b th{background:var(--sf)}
+.dm__b code{padding:1px 5px;border-radius:5px;background:var(--sf);font-size:.9em}.dm__b ul,.dm__b ol{padding-left:22px}.dm__b li{margin:4px 0}
+.dm__ok{color:var(--ok);font-weight:700;font-size:13px}
+.gh{margin:22px 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}.gh span{margin-left:6px;font-weight:600}
+@media (max-width:860px){.cl li{grid-template-columns:76px minmax(0,1fr)}.tt{white-space:normal}.ap{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:4px 12px}}
+</style><link rel="stylesheet" href="assets/entrega.css"></head><body><main><header><h1>Cambios</h1><p class="sub">Qué cambió en la demo y en qué versión. Solo lo que quedó; lo probado y descartado no se anota.</p></header><div id="cl"></div></main>
+<script src="../shared/cambios.data.js"></script>
+<script>
+(function () {
+  var c = window.IVC_CAMBIOS || {}, ET = { rompe: 'Rompe', nuevo: 'Nuevo', ajuste: 'Ajuste', arreglo: 'Arreglo' };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
+  var R = c.repo || '';
+  var cm = function (x) {
+    var cs = x.commits || [], u = function (h) { return R + '/commit/' + esc(h); };
+    if (!cs.length) return '';
+    if (cs.length === 1) return '<a href="' + u(cs[0]) + '" target="_blank" rel="noopener" title="Commit ' + esc(cs[0]) + '">Ver el código en GitHub ↗</a>';
+    return '<span>Código en GitHub: ' + cs.map(function (h, i) { return '<a href="' + u(h) + '" target="_blank" rel="noopener" title="Commit ' + esc(h) + '">parte ' + (i + 1) + ' ↗</a>'; }).join(' · ') + '</span>';
+  };
+  var li = function (x) {
+    var doc = x.doc ? '<a href="../' + esc(x.doc) + '" data-doc="' + esc(x.doc) + '" data-t="' + esc((x.id || '') + ' · ' + x.texto) + '">Leer el documento de respaldo</a>' : '';
+    var ver = x.ver ? '<a href="../' + esc(x.ver) + '" target="_blank" rel="noopener">Abrir en la demo ↗</a>' : '';
+    return '<li><span class="tg">' + ET[x.tipo] + '</span><span><span class="tt" title="' + esc(x.texto) + '">' + esc(x.texto) + '</span>' + (x.detalle ? '<span class="dt">' + esc(x.detalle) + '</span>' : '') + '</span><span class="ap"><span>' + esc(x.fecha || '') + '</span>' + ver + doc + cm(x) + '</span></li>';
+  };
+  var AM = { demo: 'Demo', documentacion: 'Documentación' };
+  var amb = function (x) { return x.ambito || (/^(entrega|docs|manuales)$/.test(x.app || '') ? 'documentacion' : 'demo'); };
+  var grupos = function (cs) { return Object.keys(AM).map(function (k) { var l = cs.filter(function (x) { return amb(x) === k; }); return l.length ? '<h3 class="gh">' + AM[k] + '<span>' + l.length + '</span></h3><ul class="cl">' + l.map(li).join('') + '</ul>' : ''; }).join(''); };
+
+  /* Documento en modal: se lee aquí, se copia o se descarga. Sin servidor (file://) cae al enlace. */
+  var inline = function (t) { return esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>'); };
+  function md(src) {
+    var L = src.replace(/\r/g, '').split('\n'), h = '', i = 0, lista = null;
+    var cerrar = function () { if (lista) { h += '</' + lista + '>'; lista = null; } };
+    while (i < L.length) {
+      var l = L[i], m;
+      if (/^\|/.test(l) && /^\|[\s|:-]+\|$/.test(L[i + 1] || '')) {
+        cerrar(); var cells = function (r) { return r.replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }); };
+        var hd = cells(l); h += '<table>' + (hd.join('') ? '<thead><tr>' + hd.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>'; i += 2;
+        while (i < L.length && /^\|/.test(L[i])) { h += '<tr>' + cells(L[i]).map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; i++; }
+        h += '</tbody></table>'; continue;
+      }
+      if ((m = /^(#{1,3})\s+(.*)/.exec(l))) { cerrar(); h += '<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'; }
+      else if ((m = /^\s*(?:[-*]|\d+\.)\s+(.*)/.exec(l))) { var t = /^\s*\d/.test(l) ? 'ol' : 'ul'; if (lista !== t) { cerrar(); lista = t; h += '<' + t + '>'; } var it = m[1]; while (/^\s{2,}\S/.test(L[i + 1] || '') && !/^\s*(?:[-*]|\d+\.)\s/.test(L[i + 1])) { i++; it += ' ' + L[i].trim(); } h += '<li>' + inline(it) + '</li>'; }
+      else if (/^---+$/.test(l)) { cerrar(); h += '<hr>'; }
+      else if (l.trim()) { cerrar(); var p = l; while (L[i + 1] && L[i + 1].trim() && !/^(#|\||\s*(?:[-*]|\d+\.)\s|---)/.test(L[i + 1])) { i++; p += ' ' + L[i].trim(); } h += '<p>' + inline(p) + '</p>'; }
+      else cerrar();
+      i++;
+    }
+    cerrar(); return h;
+  }
+  function abrirDoc(ruta, titulo) {
+    var url = '../' + ruta, back = document.createElement('div'); back.className = 'dm';
+    back.innerHTML = '<div class="dm__c" role="dialog" aria-modal="true" aria-label="' + esc(titulo) + '"><div class="dm__h"><b>' + esc(titulo) + '</b><span class="dm__ok" aria-live="polite"></span><button type="button" data-a="copiar">Copiar</button><a href="' + esc(url) + '" download>Descargar</a><button type="button" class="x" data-a="x" aria-label="Cerrar">&times;</button></div><div class="dm__b">Cargando…</div></div>';
+    var crudo = '', cerrar = function () { back.remove(); document.removeEventListener('keydown', tecla); }, tecla = function (e) { if (e.key === 'Escape') cerrar(); };
+    document.addEventListener('keydown', tecla); document.body.appendChild(back);
+    back.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-a]');
+      if (e.target === back || (a && a.getAttribute('data-a') === 'x')) cerrar();
+      else if (a && crudo) { var ok = back.querySelector('.dm__ok'); (navigator.clipboard ? navigator.clipboard.writeText(crudo) : Promise.reject()).then(function () { ok.textContent = 'Copiado'; }, function () { ok.textContent = 'No se pudo copiar'; }); setTimeout(function () { ok.textContent = ''; }, 2000); }
+    });
+    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { crudo = t; back.querySelector('.dm__b').innerHTML = md(t); }, function () { back.querySelector('.dm__b').innerHTML = '<p>No se pudo mostrar aquí (¿abierto sin servidor?). <a href="' + esc(url) + '" target="_blank" rel="noopener">Abrir el archivo ↗</a></p>'; });
+  }
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[data-doc]'); if (a) { e.preventDefault(); abrirDoc(a.getAttribute('data-doc'), a.getAttribute('data-t')); } });
+  var vs = c.versiones || [];
+  var todos = [].concat(c.pendiente || []); vs.forEach(function (v) { todos = todos.concat(v.cambios); });
+  var nd = todos.filter(function (x) { return amb(x) === 'demo'; }).length;
+  var resumen = '<ul class="rs"><li><b>' + vs.length + '</b>versiones</li><li><b>' + todos.length + '</b>cambios</li><li><b>' + nd + '</b>en la demo</li><li><b>' + (todos.length - nd) + '</b>en la documentación</li></ul>';
+  var rg = function (v, i) { if (!v.hasta) return ''; var d = (vs[i + 1] || {}).hasta; return R + (d ? '/compare/' + d + '...' + v.hasta : '/commits/' + v.hasta); };
+  var h = resumen;
+  vs.forEach(function (v, i) {
+    var u = rg(v, i);
+    h += '<section id="v' + esc(v.version) + '"><h2>v' + esc(v.version) + '</h2><p class="sub">' + esc(v.fecha) + ' · ' + v.cambios.length + (v.cambios.length === 1 ? ' cambio' : ' cambios') + ' · ' + (u ? '<a href="' + u + '" target="_blank" rel="noopener">Ver en GitHub ↗</a>' : 'Sin enlace a GitHub todavía: falta el commit.') + '</p>' + grupos(v.cambios) + '</section>';
+  });
+  document.getElementById('cl').outerHTML = h || '<section><h2>Sin cambios</h2><p class="sub">Todavía no hay cambios anotados.</p></section>';
+})();
+</script><script src="assets/entrega.js"></script></body></html>

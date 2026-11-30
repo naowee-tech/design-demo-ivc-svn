@@ -10,7 +10,7 @@ Abre en el login del SUID. Es un login de demostración: entra con cualquier dat
 
 **Empezar aquí:** [`docs/spec/index.md`](docs/spec/index.md). Qué es el módulo, en qué orden leerlo y cómo se cruzan los documentos con las tareas de Jira ([PROD-45](https://naowee.atlassian.net/browse/PROD-45)) y la demo.
 
-- **Documento de la entrega** (9 pestañas): https://naowee-tech.github.io/design-demo-ivc-svn/entrega/
+- **Documento de la entrega** (10 pestañas): https://naowee-tech.github.io/design-demo-ivc-svn/entrega/
 - **Specs en markdown** (el mismo contenido de cada pestaña, adjunto en su tarea de Jira):
 
   | Spec | Tarea |

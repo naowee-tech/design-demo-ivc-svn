@@ -31,13 +31,13 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 <iframe id="v" title="Vista de la entrega" allow="fullscreen" allowfullscreen></iframe>
 <script>
 (function () {
-  var V = [['trabajos', 'Para qué existe', 'trabajos.html'], ['hu', 'Historias', 'historias.html'], ['roles', 'Roles', 'roles.html'], ['superficie', 'Superficie', 'superficie.html'], ['flujos', 'Flujos', 'flujos.html'], ['datos', 'Datos', 'modelo-datos.html'], ['arquitectura', 'Base técnica', 'arquitectura.html'], ['anexos', 'Anexos', 'anexos.html'], ['responsive', 'Responsive', 'responsive.html']];
+  var V = [['trabajos', 'Para qué existe', 'trabajos.html'], ['hu', 'Historias', 'historias.html'], ['roles', 'Roles', 'roles.html'], ['superficie', 'Superficie', 'superficie.html'], ['flujos', 'Flujos', 'flujos.html'], ['datos', 'Datos', 'modelo-datos.html'], ['arquitectura', 'Base técnica', 'arquitectura.html'], ['anexos', 'Anexos', 'anexos.html'], ['responsive', 'Responsive', 'responsive.html'], ['cambios', 'Cambios', 'cambios.html']];
   var nav = document.getElementById('tabs'), fr = document.getElementById('v');
   function ir() {
     var h = (location.hash || '#trabajos').slice(1).split('/'), k = h[0], ancla = h[1] ? '#' + h[1] : '';
     var v = V.filter(function (x) { return x[0] === k; })[0] || V[0];
     nav.innerHTML = V.map(function (x, i) {
-      return '<a href="#' + x[0] + '"' + (x === v ? ' aria-current="page"' : '') + '><span>0' + (i + 1) + '</span>' + x[1] + '</a>';
+      return '<a href="#' + x[0] + '"' + (x === v ? ' aria-current="page"' : '') + '><span>' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + x[1] + '</a>';
     }).join('');
     var cur = nav.querySelector('[aria-current]');
     if (cur) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;

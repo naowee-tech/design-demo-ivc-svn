@@ -11,7 +11,8 @@
     'superficie.html': { n: '04', t: 'Superficie', meta: [['Tarea en Jira', J + 'PROD-74', 'PROD-74']] },
     'arquitectura.html': { n: '07', t: 'Base técnica', meta: [['Épica en Jira', J + 'PROD-45', 'PROD-45'], ['Fases siguientes', 'recorrido-ingreso.html', 'Recorrido animado']] },
     'anexos.html': { n: '08', t: 'Anexos', meta: [['Épica en Jira', J + 'PROD-45', 'PROD-45']] },
-    'responsive.html': { n: '09', t: 'Responsive', meta: [['Épica en Jira', J + 'PROD-45', 'PROD-45']] }
+    'responsive.html': { n: '09', t: 'Responsive', meta: [['Épica en Jira', J + 'PROD-45', 'PROD-45']] },
+    'cambios.html': { n: '10', t: 'Cambios', meta: [] }
   };
   var main = document.querySelector('main');
   if (!main) return;
