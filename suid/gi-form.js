@@ -138,8 +138,8 @@
       fld('34', 'Competición', seg('competicion', C.competicion.map(function (x) { return [x, x]; }), 'Competición'), { c: 12, req: 1, err: 'competicion' }) +
       '<div class="gi-f gi-c12 js-otra" data-req="otraCompeticion"><label class="gi-lbl gi-lbl--req"><span class="gi-n">34.1</span>Otra competición</label>' + seg('otraCompeticion', C.otraCompeticion.map(function (x) { return [x, x]; }), 'Otra competición') + '<p class="gi-ferr" data-err="otraCompeticion"></p></div>' +
       '<div class="gi-f gi-c12 js-otra-txt" data-req="otraTexto"><label class="gi-lbl gi-lbl--req">Nombre de la competición</label>' + inp('otraTexto', { max: 80 }) + '<p class="gi-ferr" data-err="otraTexto"></p></div>' +
-      fld('35', 'Evento deportivo · equipo local', '<span data-slot="local"></span>', { c: 6, req: 1, err: 'local', help: 'El listado depende de la competición.' }) +
-      fld('36', 'Evento deportivo · equipo visitante', '<span data-slot="visitante"></span>', { c: 6, req: 1, err: 'visitante' }) +
+      fld('35', 'Evento deportivo · equipo local', '<div class="js-clubseg" data-for="L" hidden>' + seg('localSel', [['co', 'Club colombiano'], ['ext', 'Club extranjero']], 'Origen del equipo local') + '</div><span data-slot="local"></span>', { c: 6, req: 1, err: 'local', help: 'El listado depende de la competición.' }) +
+      fld('36', 'Evento deportivo · equipo visitante', '<div class="js-clubseg" data-for="V" hidden>' + seg('visitSel', [['co', 'Club colombiano'], ['ext', 'Club extranjero']], 'Origen del equipo visitante') + '</div><span data-slot="visitante"></span>', { c: 6, req: 1, err: 'visitante' }) +
       '<div class="gi-f gi-c6 js-localtxt" data-req="localTxt"><label class="gi-lbl gi-lbl--req">Equipo local (manual)</label>' + inp('localTxt', { max: 80 }) + '<p class="gi-ferr" data-err="localTxt"></p></div>' +
       '<div class="gi-f gi-c6 js-visittxt" data-req="visitTxt"><label class="gi-lbl gi-lbl--req">Equipo visitante (manual)</label>' + inp('visitTxt', { max: 80 }) + '<p class="gi-ferr" data-err="visitTxt"></p></div>' +
       fld('37', 'Ciudad de los hechos', '<input class="gi-in" data-p="ciudadHechos" list="dlCiudades" autocomplete="off" value="' + esc(st.f.ciudadHechos) + '" placeholder="Escribe para buscar"><datalist id="dlCiudades">' + Object.keys(GEO()).reduce(function (a, k) { return a.concat(GEO()[k]); }, []).map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist>', { c: 6, req: 1, err: 'ciudadHechos' }) +
@@ -263,6 +263,8 @@
     var m = path.match(/^([ir])\.paisSel$/);
     if (m) return st.ui.paisOtro[m[1]] ? 'otro' : 'co';
     if (path === 'profSel') return st.ui.profOtro ? '__otro' : st.f.profesional;
+    if (path === 'localSel') return st.ui.extL ? 'ext' : 'co';
+    if (path === 'visitSel') return st.ui.extV ? 'ext' : 'co';
     return get(path);
   }
   function segSet(path, v) {
@@ -271,6 +273,12 @@
       var k = m[1];
       st.ui.paisOtro[k] = v === 'otro';
       st[k].pais = v === 'co' ? 'Colombia' : ''; st[k].depto = ''; st[k].ciudad = '';
+      return;
+    }
+    if (path === 'localSel' || path === 'visitSel') {
+      var L = path === 'localSel', ext = v === 'ext';
+      st.ui[L ? 'extL' : 'extV'] = ext; st.f[L ? 'local' : 'visitante'] = ext ? 'Otro' : ''; st.f[L ? 'localTxt' : 'visitTxt'] = '';
+      var se = view.querySelector('[data-slot="' + (L ? 'local' : 'visitante') + '"] select'); if (se) se.value = '';
       return;
     }
     if (path === 'profSel') {
@@ -489,14 +497,17 @@
     q('.js-otra-txt').hidden = !(otra && f.otraCompeticion === 'Otro');
     var eq = comp && !otra ? C.equipos[comp] : (otra ? C.equipos['Liga'] : []);
     if (lastDep.comp !== comp) {
-      f.local = ''; f.visitante = '';
-      var base = (eq || []).map(function (x) { return [x, GI.titulo(x)]; }); if (otra) base.push('Otro');
+      f.local = ''; f.visitante = ''; st.ui.extL = false; st.ui.extV = false;
+      var base = (eq || []).map(function (x) { return [x, GI.titulo(x)]; });
       fillSel(null, base, 'local', comp ? 'Seleccionar equipo' : 'Elige primero la competición', !comp);
       fillSel(null, base, 'visitante', comp ? 'Seleccionar equipo' : 'Elige primero la competición', !comp);
       lastDep.comp = comp;
     }
-    q('.js-localtxt').hidden = !(otra && f.local === 'Otro');
-    q('.js-visittxt').hidden = !(otra && f.visitante === 'Otro');
+    /* Con competición «Otro» el club puede ser extranjero: se escribe a mano y no se ofrece la lista colombiana. */
+    view.querySelectorAll('.js-clubseg').forEach(function (e) { e.hidden = !otra; });
+    q('[data-slot="local"]').hidden = otra && st.ui.extL; q('[data-slot="visitante"]').hidden = otra && st.ui.extV;
+    q('.js-localtxt').hidden = !(otra && st.ui.extL);
+    q('.js-visittxt').hidden = !(otra && st.ui.extV);
     q('.js-agr').hidden = !st.ui.agrOn;
     var mu = q('.gf-multa'), mi = mu.querySelector('[data-p="valor"]');
     mi.disabled = !st.ui.multaOn; mu.classList.toggle('is-off', !st.ui.multaOn);
@@ -548,7 +559,7 @@
     var rec = Object.assign({}, person(st.i), {
       fechaHechos: f.fechaHechos, competicion: f.competicion,
       otraCompeticion: f.competicion === 'Otro' ? (f.otraCompeticion === 'Otro' ? f.otraTexto : f.otraCompeticion) : '',
-      local: f.local === 'Otro' ? f.localTxt : f.local, visitante: f.visitante === 'Otro' ? f.visitTxt : f.visitante,
+      local: f.competicion === 'Otro' && st.ui.extL ? f.localTxt.trim() : f.local, visitante: f.competicion === 'Otro' && st.ui.extV ? f.visitTxt.trim() : f.visitante,
       ciudadHechos: f.ciudadHechos, origen: f.origen.slice().sort(), agravantes: f.agravantes.slice().sort(), descripcion: f.descripcion.trim(),
       fechaActo: f.fechaActo, numActo: f.numActo.trim(), fechaEjecutoria: f.fechaEjecutoria, meses: +f.meses, valor: +String(f.valor).replace(/\D/g, '') || 0,
       fechaRadicado: f.fechaRadicado, radEntrada: f.radEntrada, respuesta: f.respuesta, radContab: f.radContab, radJuridica: f.radJuridica, profesional: f.profesional.trim(), observaciones: f.observaciones,
@@ -589,9 +600,10 @@
     req('competicion', 'Competición', f.competicion);
     if (f.competicion === 'Otro') { req('otraCompeticion', 'Otra competición', f.otraCompeticion); if (f.otraCompeticion === 'Otro') req('otraTexto', 'Nombre de la competición', f.otraTexto.trim()); }
     req('local', 'Equipo local', f.local); req('visitante', 'Equipo visitante', f.visitante);
-    if (f.local === 'Otro') req('localTxt', 'Equipo local (manual)', f.localTxt.trim());
-    if (f.visitante === 'Otro') req('visitTxt', 'Equipo visitante (manual)', f.visitTxt.trim());
-    if (f.local && f.local === f.visitante && f.local !== 'Otro') errs.push(['visitante', 'El equipo visitante no puede ser el mismo que el local.']);
+    if (f.competicion === 'Otro' && st.ui.extL) req('localTxt', 'Equipo local (manual)', f.localTxt.trim());
+    if (f.competicion === 'Otro' && st.ui.extV) req('visitTxt', 'Equipo visitante (manual)', f.visitTxt.trim());
+    var nm = function (x) { return x.trim().toLowerCase(); }, lc = st.ui.extL && f.competicion === 'Otro' ? f.localTxt : f.local, vc = st.ui.extV && f.competicion === 'Otro' ? f.visitTxt : f.visitante;
+    if (lc && vc && nm(lc) === nm(vc)) errs.push(['visitante', 'El equipo visitante no puede ser el mismo que el local.']);
     req('ciudadHechos', 'Ciudad de los hechos', f.ciudadHechos);
     req('origen', 'Origen de la obligación (al menos uno)', f.origen.length > 0);
     req('descripcion', 'Descripción de la conducta', f.descripcion.trim());
@@ -993,7 +1005,7 @@
       /* Editar abre en el primer bloque con todo desbloqueado: los datos ya existen. */
       cur = id ? 'inf' : 'start';
       if (id) SECS.forEach(function (s) { visited[s] = true; });
-      st = { i: blankPerson(), r: blankPerson(), f: blankFlat(), ui: { menorOn: false, mismaDir: false, agrOn: false, multaOn: true, profOtro: false, paisOtro: { i: false, r: false } } };
+      st = { i: blankPerson(), r: blankPerson(), f: blankFlat(), ui: { menorOn: false, mismaDir: false, agrOn: false, multaOn: true, profOtro: false, paisOtro: { i: false, r: false }, extL: false, extV: false } };
       evs = buildEvents();
       if (rec) {
         st.i = personFromRec(rec); if (rec.rep) st.r = personFromRec(rec.rep);
@@ -1016,6 +1028,12 @@
       u.paisOtro.i = st.i.pais !== 'Colombia'; u.paisOtro.r = st.r.pais !== 'Colombia';
       u.menorOn = !!(rec && rec.rep) || !!(sol && sol.menor); u.agrOn = st.f.agravantes.length > 0; u.multaOn = true;
       u.profOtro = !!(st.f.profesional && UI.PROFESIONALES.indexOf(st.f.profesional) < 0);
+      /* Un registro con competición «Otro» y un club fuera de DIMAYOR se reabre como club extranjero. */
+      if (rec && st.f.competicion === 'Otro') {
+        var liga = C.equipos['Liga'] || [];
+        if (st.f.local && liga.indexOf(st.f.local) < 0) { u.extL = true; st.f.localTxt = st.f.local; st.f.local = 'Otro'; }
+        if (st.f.visitante && liga.indexOf(st.f.visitante) < 0) { u.extV = true; st.f.visitTxt = st.f.visitante; st.f.visitante = 'Otro'; }
+      }
       ctx.crumbs = [{ label: 'Inicio', href: '#/' }, { label: 'Control de acceso' }, { label: 'Gestión de sanciones', href: UI.BASE }, { label: id ? 'Editar ' + id : sol ? 'Medida desde ' + sol.id : 'Registrar infractor' }];
       build(); bind();
       /* Sin esto, el primer sync() vacía los equipos que ya vienen cargados. */
@@ -1028,6 +1046,9 @@
       sync();
       /* Viene de una solicitud o del panel con la cédula puesta: se completa igual que al escribirla. */
       if (!id && st.i.numId) porCedula('i');
+      /* Enlace directo a un bloque (#/…/nuevo?paso=hec), para señalar dónde entró un cambio. */
+      var paso = ctx && ctx.route && ctx.route.query && ctx.route.query.paso;
+      if (!id && SECS.indexOf(paso) >= 0 && !(paso === 'rep' && !menorEff())) { SECS.forEach(function (x) { visited[x] = true; }); go(paso); }
     }
   };
 })(window, document);
