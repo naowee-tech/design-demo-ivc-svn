@@ -13,7 +13,10 @@
           "ver": "suid/app.html#/control-acceso/infractores/nuevo?paso=hec",
           "fecha": "2026-11-30",
           "id": "CH-040",
-          "doc": "docs/spec/cambios/CH-040-equipos-club-extranjero.md"
+          "doc": "docs/spec/cambios/CH-040-equipos-club-extranjero.md",
+          "commits": [
+            "27f706f"
+          ]
         },
         {
           "ambito": "documentacion",
@@ -22,9 +25,13 @@
           "detalle": "Las versiones de la demo, separadas en demo y documentación, con fecha, el enlace a GitHub y el enlace a donde entra cada cambio.",
           "ver": "docs/index.html#cambios",
           "fecha": "2026-11-30",
-          "id": "CH-041"
+          "id": "CH-041",
+          "commits": [
+            "01077f3"
+          ]
         }
-      ]
+      ],
+      "hasta": "01077f3"
     },
     {
       "version": "0.4.0",
